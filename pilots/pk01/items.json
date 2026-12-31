@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "text": "kl 15 hazar bhejy thy abi tk nhi milay usko",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 3,
+    "text": "atm se 5 hazar kat gye cash nai nikla",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 4,
+    "text": "ATM ne 5k debit kiye but no cash",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 5,
+    "text": "Yesterday 15k transfer kiye thay, receive nahi huay",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 8,
+    "text": "Kal 1.5k transfer kiye, still pending",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 11,
+    "text": "blnc btao",
+    "signedIn": false,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 12,
+    "text": "card block mt krna",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 19,
+    "text": "mery acct me kitny pesy hn",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 22,
+    "text": "kisi bnday se bat krwao",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 23,
+    "text": "Agent se connect karo",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 24,
+    "text": "Balance check krdo pls",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 25,
+    "text": "kal derh hazar bheje thay mily nai",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 30,
+    "text": "wo wala dekhna",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 32,
+    "text": "Please card block nahi karna",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 33,
+    "text": "Account balance dikhao",
+    "signedIn": false,
+    "language": "Mixed"
+  },
+  {
+    "id": 36,
+    "text": "Wohi wala check karo",
+    "signedIn": true,
+    "language": "Mixed"
+  }
+]
