@@ -1,0 +1,6 @@
+__pycache__/
+pk01-*.json
+private/
+.env*
+*.csv
+*.key
