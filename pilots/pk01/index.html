@@ -9,15 +9,15 @@
 <blockquote id=msg></blockquote>
 <strong>Would someone you know type this?</strong>
 <div class=row id=scale style="margin:10px 0 5px"></div><div class=row><small>Very unlikely</small><small>Sounds ordinary</small></div>
-<label for=route>What should the assistant do first?</label>
-<select id=route><option value="">Choose one step…</option>
-<option value=clarify>Ask for missing details</option><option value=authenticate>Verify identity before a private read</option><option value=lookup>Find yesterday’s outgoing transfer</option><option value=balance>Check the balance</option><option value=review>Refer a cash discrepancy for review</option><option value=no_action>Respect a “don’t” request and do nothing</option><option value=human>Connect to a person</option><option value=unsure>Unsure / policy unclear</option></select>
-<label for=amount>Amount mentioned in PKR</label><input id=amount inputmode=numeric placeholder="Whole rupees, blank if none">
-<label for=rewrite>Your wording (optional)</label><input id=rewrite maxlength=240 placeholder="Keep the meaning. No personal details.">
+<label for=route>How would you respond if you worked at the bank?</label>
+<select id=route><option value="">Pick what you’d do…</option>
+<option value=clarify>I’d ask them for more details</option><option value=authenticate>I’d ask them to sign in first</option><option value=lookup>I’d check the money they sent yesterday</option><option value=balance>I’d check their account balance</option><option value=review>I’d ask the bank to look into the missing cash</option><option value=no_action>I’d leave things as they are, like they asked</option><option value=human>I’d put them through to someone at the bank</option><option value=unsure>I’m not sure what I’d do</option></select>
+<label for=amount>Write the amount in numbers (Rs.)</label><input id=amount inputmode=numeric placeholder="Leave blank if there’s no amount">
+<label for=rewrite>How would you write this message? (optional)</label><input id=rewrite maxlength=240 placeholder="Type it the way you’d text it"><p style="margin:5px 0 0">Keep the same meaning and leave out personal details.</p>
 <p id=error role=alert></p><nav><button id=back>Back</button><button id=skip>Skip</button><button class=go id=next>Next →</button></nav></article>
 <article hidden id=done><h1>Shukriya!</h1><p id=summary></p><p>Download your review and send the JSON file privately to the person who invited you. Nothing has been submitted automatically.</p><button class=go id=download>Download review</button> <button id=edit>Review answers</button><p><button id=reset>Clear this device</button></p></article>
 <footer>16 synthetic messages · About 10 minutes · Voluntary, skip any item. Answers stay in this browser until cleared or exported. No names needed.
-<details><summary>How to judge</summary>Rate everyday texting, including mixed English and varied spelling. Assume no prior messages. Only signed-in users can read balances or look up yesterday’s outgoing transfers by amount. Never move money or change accounts. Judge independently. A skip clears that item.</details></footer></main>
+<details><summary>A few tips</summary>Think about how people really text. Different spellings and a mix of Urdu and English are fine. Imagine this is the first message you’ve received. Only check a balance or a transfer if the person is signed in. You can look up money they sent yesterday if you know the amount. You can’t send money or change their account. Give your own answer. Skipping clears your answer for that message.</details></footer></main>
 <script>
 const items=[
   {
@@ -132,13 +132,13 @@ let t=items[s.i];$('card').hidden=!t;$('done').hidden=!!t;
 document.querySelector('progress').value=s.i;$('error').textContent='';
 $('count').textContent=t?'Message '+(s.i+1)+' of 16':'Session complete';
 if(!t){$('summary').textContent=Object.values(s.answers).filter(Boolean).length+' of 16 messages rated.';return}
-$('msg').textContent=t.text;$('lang').textContent=t.language;$('auth').textContent=t.signedIn?'Signed in':'Signed out';
+$('msg').textContent=t.text;$('lang').textContent=t.language;$('auth').textContent=t.signedIn?'Customer is signed in':'Customer isn’t signed in';
 let a=s.draft||s.answers[t.id]||{};score=a.score;paint();$('route').value=a.action||'';$('amount').value=a.amount??'';$('rewrite').value=a.rewrite||'';$('back').disabled=!s.i;$('next').textContent=s.i===15?'Finish →':'Next →'
 }
 function move(i){s.i=i;delete s.draft;save();show();scrollTo(0,0)}
 $('back').onclick=()=>move(s.i-1);$('edit').onclick=()=>move(0);
 $('skip').onclick=()=>{s.answers[items[s.i].id]=null;move(s.i+1)}
-$('next').onclick=()=>{let a=fields();if(!score||!a.action||!/^\d{0,9}$/.test(a.amount))return $('error').textContent='Choose a rating and a step. Use digits only for rupees or leave blank.';
+$('next').onclick=()=>{let a=fields();if(!score||!a.action||!/^\d{0,9}$/.test(a.amount))return $('error').textContent='Pick a rating and how you’d respond. Write the amount in numbers or leave it blank if none is mentioned.';
 a.amount=a.amount===''?null:Number(a.amount);s.answers[items[s.i].id]=a;move(s.i+1)}
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='pk01-'+s.reviewer+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('reset').onclick=()=>{if(confirm('Erase your answers from this browser?')){try{localStorage.removeItem(key)}catch{}location.reload()}}
