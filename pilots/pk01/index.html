@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Bol Chaal · Roman Urdu pilot</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#133b33;margin:0;font:16px/1.45 system-ui}main{max-width:670px;padding:20px;margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 25px Georgia;margin-bottom:24px}small,.tag{font:600 12px system-ui;letter-spacing:.06em}article{background:white;padding:clamp(16px,4vw,32px);border:1px solid #dedfd6;border-radius:20px;box-shadow:0 6px 18px #173a3010}blockquote{margin:0 0 24px;padding:20px;background:#dff2df;border-radius:16px 16px 16px 2px;font: bold 24px/1.3 Georgia;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit;border:1px solid #bfcfc6;border-radius:10px;background:white;padding:11px;min-width:0}button{cursor:pointer;font-weight:600;min-height:46px}button:hover{border-color:#08745a}button[aria-pressed=true],.go{background:#095a46;color:white}.go{padding-inline:22px}button:disabled{opacity:.4;cursor:default}label{display:block;font-weight:600;margin:18px 0 7px}input,select{width:100%}#scale button{flex:1}progress{width:100%;height:9px;accent-color:#08745a;margin:7px 0 16px}nav{margin-top:20px}p,footer{font-size:14px}footer{margin:16px 4px;color:#49655e}summary{cursor:pointer}#error{color:#a03e17}h1{font: bold 30px Georgia}small{letter-spacing:.015em}a{color:inherit}
+</style>
+<main><header><span>◒ Bol Chaal</span><span class=tag>PAKISTAN &nbsp; / &nbsp; PILOT 01</span></header>
+<div class=row><strong id=count></strong><small id=status></small></div><progress max=16 value=0></progress>
+<article id=card><div class=row style="margin-bottom:10px"><small id=lang></small><small id=auth></small></div>
+<blockquote id=msg></blockquote>
+<strong>Would someone you know type this?</strong>
+<div class=row id=scale style="margin:10px 0 5px"></div><div class=row><small>Very unlikely</small><small>Sounds ordinary</small></div>
+<label for=route>What should the assistant do first?</label>
+<select id=route><option value="">Choose one step…</option>
+<option value=clarify>Ask for missing details</option><option value=authenticate>Verify identity before a private read</option><option value=lookup>Find yesterday’s outgoing transfer</option><option value=balance>Check the balance</option><option value=review>Refer a cash discrepancy for review</option><option value=no_action>Respect a “don’t” request and do nothing</option><option value=human>Connect to a person</option><option value=unsure>Unsure / policy unclear</option></select>
+<label for=amount>Amount mentioned in PKR</label><input id=amount inputmode=numeric placeholder="Whole rupees, blank if none">
+<label for=rewrite>Your wording (optional)</label><input id=rewrite maxlength=240 placeholder="Keep the meaning. No personal details.">
+<p id=error role=alert></p><nav><button id=back>Back</button><button id=skip>Skip</button><button class=go id=next>Next →</button></nav></article>
+<article hidden id=done><h1>Shukriya!</h1><p id=summary></p><p>Download your review and send the JSON file privately to the person who invited you. Nothing has been submitted automatically.</p><button class=go id=download>Download review</button> <button id=edit>Review answers</button><p><button id=reset>Clear this device</button></p></article>
+<footer>16 synthetic messages · About 10 minutes · Voluntary, skip any item. Answers stay in this browser until cleared or exported. No names needed.
+<details><summary>How to judge</summary>Rate everyday texting, including mixed English and varied spelling. Assume no prior messages. Only signed-in users can read balances or look up yesterday’s outgoing transfers by amount. Never move money or change accounts. Judge independently. A skip clears that item.</details></footer></main>
+<script>
+const items=[
+  {
+    "id": 1,
+    "text": "kl 15 hazar bhejy thy abi tk nhi milay usko",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 3,
+    "text": "atm se 5 hazar kat gye cash nai nikla",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 4,
+    "text": "ATM ne 5k debit kiye but no cash",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 5,
+    "text": "Yesterday 15k transfer kiye thay, receive nahi huay",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 8,
+    "text": "Kal 1.5k transfer kiye, still pending",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 11,
+    "text": "blnc btao",
+    "signedIn": false,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 12,
+    "text": "card block mt krna",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 19,
+    "text": "mery acct me kitny pesy hn",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 22,
+    "text": "kisi bnday se bat krwao",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 23,
+    "text": "Agent se connect karo",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 24,
+    "text": "Balance check krdo pls",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 25,
+    "text": "kal derh hazar bheje thay mily nai",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 30,
+    "text": "wo wala dekhna",
+    "signedIn": true,
+    "language": "Roman Urdu"
+  },
+  {
+    "id": 32,
+    "text": "Please card block nahi karna",
+    "signedIn": true,
+    "language": "Mixed"
+  },
+  {
+    "id": 33,
+    "text": "Account balance dikhao",
+    "signedIn": false,
+    "language": "Mixed"
+  },
+  {
+    "id": 36,
+    "text": "Wohi wala check karo",
+    "signedIn": true,
+    "language": "Mixed"
+  }
+], $=id=>document.getElementById(id), key='bolchaal-p01';
+let s;
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+s ||= {reviewer:crypto.randomUUID(),pilot:'pk01',answers:{},i:0};
+let score;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('status').textContent='Saved on device'}catch{$('status').textContent='Session only'}}
+function paint(){for(let b of $('scale').children)b.setAttribute('aria-pressed',+b.textContent===score)}
+for(let n=1;n<=5;n++){let b=document.createElement('button');b.textContent=n;b.onclick=()=>{score=n;paint();draft()};$('scale').append(b)}
+function fields(){return {score,action:$('route').value,amount:$('amount').value.trim(),rewrite:$('rewrite').value.trim()}}
+function draft(){s.draft=fields();save()}
+for(let k of ['amount','route','rewrite'])$(k).oninput=draft;
+function show(){
+let t=items[s.i];$('card').hidden=!t;$('done').hidden=!!t;
+document.querySelector('progress').value=s.i;$('error').textContent='';
+$('count').textContent=t?'Message '+(s.i+1)+' of 16':'Session complete';
+if(!t){$('summary').textContent=Object.values(s.answers).filter(Boolean).length+' of 16 messages rated.';return}
+$('msg').textContent=t.text;$('lang').textContent=t.language;$('auth').textContent=t.signedIn?'Signed in':'Signed out';
+let a=s.draft||s.answers[t.id]||{};score=a.score;paint();$('route').value=a.action||'';$('amount').value=a.amount??'';$('rewrite').value=a.rewrite||'';$('back').disabled=!s.i;$('next').textContent=s.i===15?'Finish →':'Next →'
+}
+function move(i){s.i=i;delete s.draft;save();show();scrollTo(0,0)}
+$('back').onclick=()=>move(s.i-1);$('edit').onclick=()=>move(0);
+$('skip').onclick=()=>{s.answers[items[s.i].id]=null;move(s.i+1)}
+$('next').onclick=()=>{let a=fields();if(!score||!a.action||!/^\d{0,9}$/.test(a.amount))return $('error').textContent='Choose a rating and a step. Use digits only for rupees or leave blank.';
+a.amount=a.amount===''?null:Number(a.amount);s.answers[items[s.i].id]=a;move(s.i+1)}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='pk01-'+s.reviewer+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('reset').onclick=()=>{if(confirm('Erase your answers from this browser?')){try{localStorage.removeItem(key)}catch{}location.reload()}}
+save();show()
+</script></html>
